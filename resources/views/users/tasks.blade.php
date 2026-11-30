@@ -5,6 +5,17 @@
     <h1 class="h3 mb-0 text-gray-800">Task List Application</h1>
 </div>
 
+{{-- عرض جميع رسائل أخطاء التحقق إن وجدت --}}
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 @if (isset($task))
     <div class="card shadow mb-4">
         <div class="card-header py-3">
@@ -18,7 +29,11 @@
 
                 <div class="form-group">
                     <label for="task-name">Task</label>
-                    <input type="text" name="name" id="task-name" class="form-control" value="{{ is_array($task) ? ($task['name'] ?? '') : ($task->name ?? '') }}" required>
+                    <input type="text" name="name" id="task-name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', is_array($task) ? ($task['name'] ?? '') : ($task->name ?? '')) }}">
+
+                    @error('name')
+                        <div class="alert alert-danger mt-2">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <button type="submit" class="btn btn-info">
@@ -40,7 +55,11 @@
 
                 <div class="form-group">
                     <label for="task-name">Task</label>
-                    <input type="text" name="name" id="task-name" class="form-control" placeholder="Enter task name" required>
+                    <input type="text" name="name" id="task-name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="Enter task name">
+
+                    @error('name')
+                        <div class="alert alert-danger mt-2">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <button type="submit" class="btn btn-primary">
